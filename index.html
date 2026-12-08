@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gumbi #9259 — 2026 Blood Bowl Wrapped</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Inter for bold Spotify Wrapped kinetic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            spotify: {
+              green: '#1DB954',
+              neon: '#1ED760',
+              black: '#121212',
+              dark: '#09090B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & keyframe animations for authentic Spotify Wrapped motion */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Slide-specific vibrant Spotify Wrapped gradients */
+    .bg-slide-0 {
+      background: radial-gradient(circle at 85% 15%, #1DB954 0%, transparent 45%),
+                  radial-gradient(circle at 15% 85%, #065f46 0%, transparent 50%),
+                  linear-gradient(145deg, #071911 0%, #0d2b1d 50%, #06140e 100%);
+    }
+
+    .bg-slide-1 {
+      background: radial-gradient(circle at 15% 20%, #ec4899 0%, transparent 48%),
+                  radial-gradient(circle at 85% 80%, #7e22ce 0%, transparent 52%),
+                  linear-gradient(145deg, #24072c 0%, #3b0764 50%, #190524 100%);
+    }
+
+    .bg-slide-2 {
+      background: radial-gradient(circle at 80% 20%, #f97316 0%, transparent 48%),
+                  radial-gradient(circle at 20% 85%, #dc2626 0%, transparent 52%),
+                  linear-gradient(145deg, #2b0909 0%, #450a0a 50%, #1c0505 100%);
+    }
+
+    .bg-slide-3 {
+      background: radial-gradient(circle at 20% 15%, #eab308 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, #0d9488 0%, transparent 50%),
+                  linear-gradient(145deg, #171506 0%, #272208 45%, #072221 100%);
+    }
+
+    .bg-slide-4 {
+      background: radial-gradient(circle at 80% 15%, #06b6d4 0%, transparent 48%),
+                  radial-gradient(circle at 15% 85%, #4f46e5 0%, transparent 52%),
+                  linear-gradient(145deg, #090d2e 0%, #1e1b4b 50%, #071926 100%);
+    }
+
+    /* Kinetic entrance animations */
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate(12px, -14px) rotate(6deg);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate(-14px, 12px) rotate(-6deg);
+      }
+    }
+
+    .animate-pop-1 { animation: popUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop-2 { animation: popUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; opacity: 0; }
+    .animate-pop-3 { animation: popUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
+    .animate-pop-4 { animation: popUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; }
+
+    .geo-shape-1 { animation: floatSlow 9s ease-in-out infinite; }
+    .geo-shape-2 { animation: floatReverse 11s ease-in-out infinite; }
+
+    /* Custom thin scrollbar for scrollable lists inside cards */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 md:p-6 select-none">
+
+  <!-- Main Story Frame (Responsive: Fullscreen on mobile, sleek tall Wrapped card on desktop) -->
+  <div id="story-container" class="relative w-full sm:max-w-[540px] md:max-w-[620px] min-h-screen sm:min-h-[780px] sm:max-h-[900px] sm:rounded-[32px] overflow-hidden shadow-[0_25px_80px_-15px_rgba(0,0,0,0.85)] border-0 sm:border sm:border-white/15 flex flex-col justify-between transition-colors duration-700 bg-slide-0">
+
+    <!-- Decorative Floating Spotify Wrapped Geometric Shapes -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div id="geo-1" class="geo-shape-1 absolute -top-16 -right-16 w-64 h-64 rounded-full border-[22px] border-white/10"></div>
+      <div id="geo-2" class="geo-shape-2 absolute -bottom-20 -left-16 w-72 h-72 rounded-[48px] rotate-12 bg-white/[0.04] backdrop-blur-3xl"></div>
+      <svg class="absolute top-1/3 -left-10 w-36 h-36 text-white/[0.06]" viewBox="0 0 100 100" fill="currentColor">
+        <polygon points="50,5 95,90 5,90" />
+      </svg>
+    </div>
+
+    <!-- Top Bar: Segmented Story Progress Bars + Header Controls -->
+    <header class="relative z-30 pt-4 px-4 sm:px-6 pb-2">
+      <!-- 5 Segmented Story Progress Bars -->
+      <div id="progress-bars" class="grid grid-cols-5 gap-1.5 mb-3.5" role="tablist" aria-label="Wrapped Slides">
+        <button onclick="goToSlide(0)" aria-label="Slide 1: Pitch Report" class="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer focus:outline-none">
+          <div id="prog-0" class="h-full bg-white rounded-full w-0 transition-none"></div>
+        </button>
+        <button onclick="goToSlide(1)" aria-label="Slide 2: Familiar Foes" class="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer focus:outline-none">
+          <div id="prog-1" class="h-full bg-white rounded-full w-0 transition-none"></div>
+        </button>
+        <button onclick="goToSlide(2)" aria-label="Slide 3: Endzone Domination" class="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer focus:outline-none">
+          <div id="prog-2" class="h-full bg-white rounded-full w-0 transition-none"></div>
+        </button>
+        <button onclick="goToSlide(3)" aria-label="Slide 4: Trophy Cabinet" class="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer focus:outline-none">
+          <div id="prog-3" class="h-full bg-white rounded-full w-0 transition-none"></div>
+        </button>
+        <button onclick="goToSlide(4)" aria-label="Slide 5: Roster Mastery" class="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer focus:outline-none">
+          <div id="prog-4" class="h-full bg-white rounded-full w-0 transition-none"></div>
+        </button>
+      </div>
+
+      <!-- Coach Identity Badge & Playback Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-black/50 border border-white/20 flex items-center justify-center font-display font-black text-sm text-[#1DB954] shadow-inner">
+            NAF
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-sm tracking-tight text-white">gumbi</span>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white/15 text-white/90">#9259</span>
+              <span class="text-xs" title="Australia">🇦🇺</span>
+            </div>
+            <p class="text-[11px] font-medium text-white/70 tracking-wide uppercase">2026 BB2025 CR Wrapped</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Summary Card Toggle & Auto-Play/Pause -->
+        <div class="flex items-center gap-1.5">
+          <button id="summary-toggle-btn" onclick="toggleSummaryModal()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-bold tracking-wide text-white flex items-center gap-1.5 border border-white/15 backdrop-blur-md">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Summary Card</span>
+          </button>
+
+          <button id="play-pause-btn" onclick="togglePlayPause()" aria-label="Pause or Play slideshow" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition flex items-center justify-center text-white border border-white/15 backdrop-blur-md">
+            <!-- Pause Icon (default when playing) -->
+            <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+            <!-- Play Icon (hidden when playing) -->
+            <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Invisible Left/Right Tap Zones (behind interactive elements) -->
+    <div onclick="prevSlide()" aria-label="Previous slide tap zone" class="absolute inset-y-20 left-0 w-1/5 z-10 cursor-pointer"></div>
+    <div onclick="nextSlide()" aria-label="Next slide tap zone" class="absolute inset-y-20 right-0 w-1/5 z-10 cursor-pointer"></div>
+
+    <!-- Dynamic Slide Content Viewport -->
+    <main id="slide-viewport" class="relative z-20 flex-1 flex flex-col justify-between px-5 sm:px-7 py-2 overflow-y-auto custom-scroll">
+      <!-- Populated dynamically by JS -->
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="relative z-30 px-5 sm:px-7 pb-5 pt-3 flex items-center justify-between gap-3 bg-gradient-to-t from-black/50 to-transparent">
+      <button id="prev-btn" onclick="prevSlide()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none active:scale-95 transition text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5 border border-white/10">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Prev</span>
+      </button>
+
+      <div id="slide-indicator-text" class="text-xs font-bold tracking-widest uppercase text-white/75">
+        1 / 5 • PITCH REPORT
+      </div>
+
+      <button id="next-btn" onclick="handleNextOrReplay()" class="px-5 py-2.5 rounded-full bg-white text-black hover:bg-white/90 active:scale-95 transition text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
+        <span id="next-btn-label">Next</span>
+        <svg id="next-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+
+    <!-- Share / Summary Card Overlay Modal -->
+    <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+      <div class="relative w-full max-w-[440px] rounded-[28px] bg-gradient-to-br from-[#121212] via-[#18181b] to-[#09090b] border border-white/20 p-6 shadow-2xl text-white my-auto">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-full bg-[#1DB954]"></span>
+            <span class="font-display font-black text-xs uppercase tracking-widest text-[#1DB954]">2026 Wrapped Poster</span>
+          </div>
+          <button onclick="toggleSummaryModal()" aria-label="Close summary card" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Poster Identity Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#1DB954] to-emerald-600 p-4 text-black mb-4 shadow-lg">
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-[11px] font-black uppercase tracking-widest opacity-80">NAF Coach #9259 • Australia 🇦🇺</p>
+              <h2 class="font-display font-black text-3xl tracking-tight leading-none mt-1">gumbi</h2>
+              <p class="text-xs font-bold mt-1 opacity-90">Blood Bowl 2025 CR Season Review</p>
+            </div>
+            <div class="text-right">
+              <span class="block font-display font-black text-2xl leading-none">+57.54</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider">Net CR Gain</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Metric Tiles -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-white/60">2026 Record</p>
+            <p class="font-display font-black text-xl text-white mt-0.5">23W - 13D - 7L</p>
+            <p class="text-[11px] font-semibold text-[#1DB954]">68.60% NAF Win Ratio</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-white/60">Endzone Diff</p>
+            <p class="font-display font-black text-xl text-white mt-0.5">53 – 31 (+22)</p>
+            <p class="text-[11px] font-semibold text-amber-400">Best Win: 4–1 vs Splatteo</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-white/60">Top 2026 Roster</p>
+            <p class="font-display font-black text-lg text-white mt-0.5">High Elf (23g)</p>
+            <p class="text-[11px] font-semibold text-cyan-400">12W/6D/5L • +19.19 CR</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-white/60">2026 Hardware</p>
+            <p class="font-display font-black text-lg text-white mt-0.5">Backbreaker 🏆</p>
+            <p class="text-[11px] font-semibold text-pink-400">+ Stunty Cup & Most Cas</p>
+          </div>
+        </div>
+
+        <!-- Career & Streak Footer -->
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 mb-4 text-xs space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-white/65">Best 2026 Unbeaten Run:</span>
+            <span class="font-bold text-white">12 Matches (May–Sep 2026)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-white/65">All-Time NAF Career:</span>
+            <span class="font-bold text-white">246 Games (103/68/75 • 1495.9 Glicko)</span>
+          </div>
+        </div>
+
+        <!-- Copy Share Text Button -->
+        <div class="flex gap-2">
+          <button onclick="copySummaryText()" class="flex-1 py-3 rounded-xl bg-[#1DB954] hover:bg-[#1ED760] active:scale-98 transition font-display font-black text-xs uppercase tracking-wider text-black flex items-center justify-center gap-2 shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-btn-label">Copy Shareable Stats</span>
+          </button>
+        </div>
+        <p id="copy-feedback" class="text-center text-[11px] font-bold text-[#1DB954] mt-2 h-4 opacity-0 transition-opacity">
+          Copied gumbi's 2026 Wrapped summary to clipboard!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA REPOSITORY: Verified 2026 Season & NAF HQ Career Records for gumbi
+    // =========================================================================
+    const DATA = {
+      coach: {
+        name: "gumbi",
+        nafNumber: "9259",
+        nation: "Australia",
+        careerGames: 246,
+        careerTournaments: 52,
+        careerRecord: { w: 103, d: 68, l: 75 },
+        careerWinRatio: "55.69%",
+        careerTdsFor: 333,
+        careerTdsAg: 258,
+        careerTdDiff: "+75",
+        globalGlicko: "1495.9",
+        racesPlayedCareer: 22
+      },
+      season2026: {
+        games: 43,
+        tournaments: 10,
+        record: { w: 23, d: 13, l: 7 },
+        winPct: 53.5,
+        drawPct: 30.2,
+        lossPct: 16.3,
+        nafWinRatio: "68.60%",
+        netCrGain: "+57.54",
+        tdsScored: 53,
+        tdsConceded: 31,
+        tdDiff: "+22",
+        tdsPerGame: "1.23",
+        concededPerGame: "0.72",
+        uniqueOpponents: 41,
+        streaks: [
+          { label: "All-Time Unbeaten Streak", value: "12 Matches", detail: "3 May 2026 – 26 Sep 2026 (Personal Best)" },
+          { label: "Active Winning Streak", value: "5 Matches", detail: "7 Nov 2026 – 28 Nov 2026 (Current)" }
+        ]
+      },
+      repeatOpponents2026: [
+        {
+          name: "bassmanuk",
+          games: 2,
+          w: 0, d: 1, l: 1,
+          allTime: "0W / 1D / 1L (2g)",
+          matches: [
+            "1–1 Draw @ Diet Bowl II (Wood Elf vs Old World Alliance)",
+            "0–1 Loss @ BBALL (Nurgle vs Orc)"
+          ]
+        },
+        {
+          name: "cptoats",
+          games: 2,
+          w: 0, d: 2, l: 0,
+          allTime: "0W / 2D / 0L (2g)",
+          matches: [
+            "1–1 Draw @ Enfield Bowl (Bretonnian vs Amazon)",
+            "1–1 Draw @ Off Season July 2026 (High Elf vs Elf Union)"
+          ]
+        }
+      ],
+      careerRivals: [
+        { name: "king_ghidra", games: 4, w2026: "1W / 0D / 0L", w: 1, d: 0, l: 3, highlight2026: "Won 2–1 vs High Elf @ Backbreaker 2026 (First career win!)" },
+        { name: "Loynster", games: 4, w2026: "1W / 0D / 0L", w: 1, d: 0, l: 3, highlight2026: "Won 3–0 vs Orc @ Borak Bowl VI (First career win!)" },
+        { name: "BartK", games: 3, w2026: "0W / 1D / 0L", w: 1, d: 2, l: 0, highlight2026: "Drew 1–1 vs Shambling Undead @ Diet Bowl II" },
+        { name: "crowdog09", games: 3, w2026: "0W / 0D / 1L", w: 0, d: 2, l: 1, highlight2026: "Lost 1–2 vs Elf Union @ Eurobowl Poland 2026" },
+        { name: "bowzer", games: 2, w2026: "1W / 0D / 0L", w: 1, d: 1, l: 0, highlight2026: "Won 1–0 vs Shambling Undead @ BBALL" }
+      ],
+      biggestWins2026: [
+        { score: "4–1", diff: "+3", opp: "Splatteo (Dark Elf)", event: "Diet Bowl II", ownRace: "Wood Elf", badge: "Highest Scoring 2026" },
+        { score: "3–0", diff: "+3", opp: "Loynster (Orc)", event: "Borak Bowl VI", ownRace: "Gnome", badge: "Stunty Clean Sheet" }
+      ],
+      notableWins2026: [
+        "3–1 vs Fumblestiltskin (Borak Bowl VI)",
+        "2–0 vs anUFO (Infinity Bowl III)",
+        "2–0 vs Mr.Toast (Off Season July 2026)",
+        "2–0 vs billydee (Backbreaker 2026)",
+        "2–0 vs Cyritz (Backbreaker 2026)"
+      ],
+      biggestLosses2026: [
+        { score: "0–3", diff: "-3", opp: "Cullymon (Norse)", event: "Infinity Bowl III", ownRace: "High Elf" },
+        { score: "0–2", diff: "-2", opp: "mudarra93 (High Elf)", event: "Eurobowl Poland 2026", ownRace: "High Elf" }
+      ],
+      trophies2026: [
+        {
+          title: "WINNER (1st Place)",
+          event: "Backbreaker 2026",
+          race: "Khorne",
+          record: "4W / 0D / 0L",
+          extra: "7–1 TDs • +16.19 CR",
+          icon: "🏆",
+          accent: "from-amber-400 to-yellow-600 text-black"
+        },
+        {
+          title: "RUNNER UP & STUNTY CUP",
+          event: "Borak Bowl VI",
+          race: "Gnome",
+          record: "2W / 1D / 0L",
+          extra: "7–2 TDs • +7.00 CR",
+          icon: "🥈",
+          accent: "from-emerald-400 to-teal-600 text-black"
+        },
+        {
+          title: "RUNNER UP",
+          event: "Infinity Bowl III",
+          race: "High Elf",
+          record: "6W / 2D / 2L",
+          extra: "12–9 TDs • +19.80 CR",
+          icon: "🎖️",
+          accent: "from-sky-400 to-indigo-500 text-black"
+        },
+        {
+          title: "MOST CASUALTIES",
+          event: "Londinium Bowl",
+          race: "Ogre",
+          record: "0W / 2D / 1L",
+          extra: "Maximum Pitch Violence",
+          icon: "💀",
+          accent: "from-rose-500 to-red-700 text-white"
+        }
+      ],
+      careerTrophies: [
+        { badge: "Winner", detail: "BBBL Troll Bowl III (Amazon)" },
+        { badge: "Winner", detail: "Super Bowl X (Wood Elf)" },
+        { badge: "Winner", detail: "Super Bowl IX (Norse)" },
+        { badge: "Runner Up", detail: "BBBL Skull Cup (Underworld Denizens)" }
+      ],
+      races2026: [
+        { race: "High Elf", games: 23, w: 12, d: 6, l: 5, ratio: "65.2%", tds: "24–18 (+6)", cr: "+19.19", events: "4 events: Infinity Bowl III, EuroTrash '26, Off Season July, Eurobowl Poland" },
+        { race: "Khorne", games: 4, w: 4, d: 0, l: 0, ratio: "100%", tds: "7–1 (+6)", cr: "+16.19", events: "Backbreaker 2026" },
+        { race: "Nurgle", games: 4, w: 3, d: 0, l: 1, ratio: "75.0%", tds: "3–1 (+2)", cr: "+11.15", events: "BBALL" },
+        { race: "Gnome", games: 3, w: 2, d: 1, l: 0, ratio: "83.3%", tds: "7–2 (+5)", cr: "+7.00", events: "Borak Bowl VI" },
+        { race: "Wood Elf", games: 3, w: 1, d: 2, l: 0, ratio: "66.7%", tds: "6–3 (+3)", cr: "+5.50", events: "Diet Bowl II" },
+        { race: "Bretonnian", games: 3, w: 1, d: 2, l: 0, ratio: "66.7%", tds: "3–2 (+1)", cr: "+4.02", events: "Enfield Bowl" },
+        { race: "Ogre", games: 3, w: 0, d: 2, l: 1, ratio: "33.3%", tds: "3–4 (-1)", cr: "-5.51", events: "Londinium Bowl" }
+      ],
+      racesCareer: [
+        { race: "Wood Elf", games: 43, w: 19, d: 14, l: 10, cr: "176.5" },
+        { race: "Human", games: 29, w: 11, d: 5, l: 13, cr: "144.5" },
+        { race: "Underworld Denizens", games: 27, w: 12, d: 9, l: 6, cr: "192.5" },
+        { race: "High Elf", games: 23, w: 12, d: 6, l: 5, cr: "176.3" },
+        { race: "Slann", games: 19, w: 6, d: 5, l: 8, cr: "131.0" },
+        { race: "Elf Union", games: 16, w: 8, d: 2, l: 6, cr: "158.5" },
+        { race: "Dark Elf", games: 12, w: 4, d: 4, l: 4, cr: "148.9" },
+        { race: "Shambling Undead", games: 10, w: 4, d: 2, l: 4, cr: "150.9" },
+        { race: "Goblin", games: 9, w: 3, d: 3, l: 3, cr: "150.7" },
+        { race: "Gnome", games: 7, w: 3, d: 2, l: 2, cr: "155.4" },
+        { race: "Norse", games: 7, w: 3, d: 2, l: 2, cr: "163.2" },
+        { race: "Nurgle", games: 7, w: 4, d: 0, l: 3, cr: "156.0" },
+        { race: "Chaos Renegade", games: 5, w: 2, d: 1, l: 2, cr: "150.3" },
+        { race: "Chaos Dwarf", games: 4, w: 0, d: 2, l: 2, cr: "144.8" },
+        { race: "Khorne", games: 4, w: 4, d: 0, l: 0, cr: "165.8" },
+        { race: "Lizardmen", games: 4, w: 2, d: 1, l: 1, cr: "156.3" },
+        { race: "Necromantic Horror", games: 4, w: 2, d: 1, l: 1, cr: "156.2" },
+        { race: "Orc", games: 4, w: 1, d: 2, l: 1, cr: "151.3" },
+        { race: "Amazon", games: 3, w: 2, d: 1, l: 0, cr: "159.5" },
+        { race: "Bretonnian", games: 3, w: 1, d: 2, l: 0, cr: "154.0" },
+        { race: "Ogre", games: 3, w: 0, d: 2, l: 1, cr: "145.0" },
+        { race: "Vampire", games: 3, w: 0, d: 2, l: 1, cr: "144.4" }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & SLIDESHOW ENGINE
+    // =========================================================================
+    const SLIDE_META = [
+      { title: "PITCH REPORT", bgClass: "bg-slide-0", duration: 15000 },
+      { title: "FAMILIAR FOES", bgClass: "bg-slide-1", duration: 15000 },
+      { title: "ENDZONE DOMINATION", bgClass: "bg-slide-2", duration: 15000 },
+      { title: "TROPHY CABINET", bgClass: "bg-slide-3", duration: 15000 },
+      { title: "ROSTER MASTERY", bgClass: "bg-slide-4", duration: 18000 }
+    ];
+
+    let currentSlide = 0;
+    let isPlaying = true;
+    let slideElapsed = 0;
+    let lastTimestamp = null;
+    let rafId = null;
+    let rosterMode = "2026"; // '2026' or 'career'
+
+    // Helper: Build crisp segmented W/D/L bar
+    function buildWdlBar(w, d, l, heightClass = "h-2") {
+      const total = w + d + l || 1;
+      const wPct = (w / total) * 100;
+      const dPct = (d / total) * 100;
+      const lPct = (l / total) * 100;
+      return `
+        <div class="w-full ${heightClass} rounded-full bg-white/10 overflow-hidden flex gap-[2px]">
+          ${w > 0 ? `<div style="width:${wPct}%" class="bg-[#1DB954] h-full rounded-l-full" title="${w} Wins"></div>` : ''}
+          ${d > 0 ? `<div style="width:${dPct}%" class="bg-amber-400 h-full" title="${d} Draws"></div>` : ''}
+          ${l > 0 ? `<div style="width:${lPct}%" class="bg-rose-500 h-full rounded-r-full" title="${l} Losses"></div>` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE RENDERERS
+    // =========================================================================
+    function renderSlide0() {
+      const s = DATA.season2026;
+      const c = DATA.coach;
+      return `
+        <div class="flex flex-col justify-between h-full gap-3">
+          <!-- Slide Headline -->
+          <div class="animate-pop-1">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-[#1DB954]/20 border border-[#1DB954]/40 text-[#1ED760] font-display font-extrabold text-[11px] uppercase tracking-widest mb-2">
+              Slide 01 • Season Overview
+            </span>
+            <h1 class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-[1.05] text-white">
+              Your 2026<br/>
+              <span class="text-[#1ED760]">Pitch Report</span>
+            </h1>
+          </div>
+
+          <!-- Hero Stat Card: 43 Games & Net CR -->
+          <div class="animate-pop-2 grid grid-cols-12 gap-2.5">
+            <div class="col-span-7 rounded-3xl bg-black/35 border border-white/15 p-4 backdrop-blur-md flex flex-col justify-between">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/65">Ranked Matches</p>
+              <div class="my-1">
+                <span class="font-display font-black text-5xl sm:text-6xl tracking-tighter text-white leading-none">${s.games}</span>
+              </div>
+              <p class="text-xs font-semibold text-[#1ED760]">Across ${s.tournaments} Tournaments</p>
+            </div>
+
+            <div class="col-span-5 rounded-3xl bg-[#1DB954] text-black p-4 flex flex-col justify-between shadow-lg">
+              <p class="text-[11px] font-black uppercase tracking-wider opacity-80">2026 CR Gain</p>
+              <div class="my-1">
+                <span class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-none">${s.netCrGain}</span>
+              </div>
+              <p class="text-[11px] font-extrabold leading-tight opacity-90">NAF Win Ratio:<br/>${s.nafWinRatio}</p>
+            </div>
+          </div>
+
+          <!-- W/D/L Breakdown & Visual Segmented Ring/Bar -->
+          <div class="animate-pop-3 rounded-3xl bg-black/35 border border-white/15 p-4 backdrop-blur-md">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-white/80">2026 Record Breakdown</span>
+              <span class="text-xs font-black text-[#1ED760]">${s.record.w}W – ${s.record.d}D – ${s.record.l}L</span>
+            </div>
+
+            ${buildWdlBar(s.record.w, s.record.d, s.record.l, "h-3.5")}
+
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div class="rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/30 py-2 px-1">
+                <span class="block font-display font-black text-xl text-[#1ED760]">${s.record.w}</span>
+                <span class="text-[11px] font-bold text-white/80">Wins (${s.winPct}%)</span>
+              </div>
+              <div class="rounded-2xl bg-amber-400/15 border border-amber-400/30 py-2 px-1">
+                <span class="block font-display font-black text-xl text-amber-300">${s.record.d}</span>
+                <span class="text-[11px] font-bold text-white/80">Draws (${s.drawPct}%)</span>
+              </div>
+              <div class="rounded-2xl bg-rose-500/15 border border-rose-500/30 py-2 px-1">
+                <span class="block font-display font-black text-xl text-rose-400">${s.record.l}</span>
+                <span class="text-[11px] font-bold text-white/80">Losses (${s.lossPct}%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Streaks & Career Footer Badge -->
+          <div class="animate-pop-4 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${s.streaks.map(st => `
+                <div class="rounded-2xl bg-white/[0.08] border border-white/10 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1ED760]">${st.label}</span>
+                    <span class="text-xs">🔥</span>
+                  </div>
+                  <p class="font-display font-black text-lg text-white mt-0.5">${st.value}</p>
+                  <p class="text-[11px] text-white/70 leading-snug">${st.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Career Footer Badge -->
+            <div class="rounded-2xl bg-black/50 border border-white/15 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span class="font-extrabold uppercase tracking-wider text-white/60">NAF HQ Career:</span>
+              <span class="font-bold text-white">
+                ${c.careerGames} Games (${c.careerRecord.w}W/${c.careerRecord.d}D/${c.careerRecord.l}L • ${c.careerWinRatio}) • <span class="text-[#1ED760]">${c.globalGlicko} Glicko</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide1() {
+      return `
+        <div class="flex flex-col justify-between h-full gap-3">
+          <!-- Headline -->
+          <div class="animate-pop-1">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 font-display font-extrabold text-[11px] uppercase tracking-widest mb-1.5">
+              Slide 02 • Opponents & Rivalries
+            </span>
+            <div class="flex items-end justify-between gap-2">
+              <h1 class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-[1.05] text-white">
+                Familiar<br/><span class="text-pink-400">Foes</span>
+              </h1>
+              <div class="text-right bg-black/35 border border-white/15 rounded-2xl px-3 py-2">
+                <span class="block font-display font-black text-2xl text-pink-300 leading-none">41</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/70">Coaches in 43g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 2026 Repeat Opponents -->
+          <div class="animate-pop-2 space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-pink-300">2026 Repeat Matchups (2 Games Each)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${DATA.repeatOpponents2026.map(opp => `
+                <div class="rounded-2xl bg-black/40 border border-white/15 p-3 backdrop-blur-md">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-black text-base text-white">${opp.name}</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-pink-500/25 border border-pink-400/30 text-pink-200">2026: ${opp.w}W/${opp.d}D/${opp.l}L</span>
+                  </div>
+                  <p class="text-[10px] font-bold text-white/60 mb-1.5">All-Time: ${opp.allTime}</p>
+                  ${buildWdlBar(opp.w, opp.d, opp.l, "h-1.5")}
+                  <ul class="mt-2 space-y-1 text-[11px] text-white/80 leading-snug">
+                    ${opp.matches.map(m => `<li>• ${m}</li>`).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- NAF All-Time Regular Rivals Faced Again in 2026 -->
+          <div class="animate-pop-3 flex-1 flex flex-col min-h-0 rounded-3xl bg-black/40 border border-white/15 p-3.5 backdrop-blur-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">All-Time Rivals Rematched in 2026</span>
+              <span class="text-[10px] font-bold text-pink-300">2026 vs Career</span>
+            </div>
+
+            <div class="space-y-2 overflow-y-auto custom-scroll pr-1 max-h-[250px] sm:max-h-[270px]">
+              ${DATA.careerRivals.map(r => `
+                <div class="rounded-xl bg-pink-500/15 border border-pink-400/35 p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-xs sm:text-sm text-white">${r.name}</span>
+                      <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-pink-500/30 text-pink-200">2026: ${r.w2026}</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-white/85">All-Time: ${r.w}W/${r.d}D/${r.l}L (${r.games}g)</span>
+                  </div>
+                  ${buildWdlBar(r.w, r.d, r.l, "h-1.5")}
+                  <p class="mt-1.5 text-[11px] font-bold text-pink-300">⚡ ${r.highlight2026}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide2() {
+      const s = DATA.season2026;
+      return `
+        <div class="flex flex-col justify-between h-full gap-3">
+          <!-- Headline -->
+          <div class="animate-pop-1">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 font-display font-extrabold text-[11px] uppercase tracking-widest mb-1.5">
+              Slide 03 • Scoring & Margins
+            </span>
+            <h1 class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-[1.05] text-white">
+              Endzone<br/><span class="text-orange-400">Domination</span>
+            </h1>
+          </div>
+
+          <!-- Hero TD Counters -->
+          <div class="animate-pop-2 grid grid-cols-3 gap-2">
+            <div class="rounded-2xl bg-black/40 border border-white/15 p-3 text-center backdrop-blur-md">
+              <span class="block font-display font-black text-3xl sm:text-4xl text-orange-400 leading-none">${s.tdsScored}</span>
+              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white mt-1">TDs Scored</span>
+              <span class="text-[10px] text-white/65">${s.tdsPerGame} / game</span>
+            </div>
+            <div class="rounded-2xl bg-black/40 border border-white/15 p-3 text-center backdrop-blur-md">
+              <span class="block font-display font-black text-3xl sm:text-4xl text-white leading-none">${s.tdsConceded}</span>
+              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white mt-1">Conceded</span>
+              <span class="text-[10px] text-white/65">${s.concededPerGame} / game</span>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 p-3 text-center shadow-lg">
+              <span class="block font-display font-black text-3xl sm:text-4xl text-white leading-none">${s.tdDiff}</span>
+              <span class="block text-[11px] font-black uppercase tracking-wider text-white mt-1">Net Diff</span>
+              <span class="text-[10px] font-bold text-white/90">Dominant</span>
+            </div>
+          </div>
+
+          <!-- Biggest 2026 Wins -->
+          <div class="animate-pop-3 rounded-3xl bg-black/40 border border-white/15 p-3.5 backdrop-blur-md space-y-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#1ED760]">Biggest 2026 Wins (+3 TD Margin)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${DATA.biggestWins2026.map(w => `
+                <div class="rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/35 p-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-black text-2xl text-[#1ED760]">${w.score}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#1DB954] text-black">${w.badge}</span>
+                  </div>
+                  <p class="text-xs font-bold text-white mt-1">vs ${w.opp}</p>
+                  <p class="text-[11px] text-white/75">${w.event} • Playing ${w.ownRace}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="pt-1 border-t border-white/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-white/60 mb-1">Notable +2 Margin Victories</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${DATA.notableWins2026.map(nw => `
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/10 text-white/90">${nw}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Biggest 2026 Losses & All-Time High-Water Mark -->
+          <div class="animate-pop-4 space-y-2">
+            <div class="rounded-2xl bg-rose-950/50 border border-rose-500/30 p-3">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mb-1.5">Toughest 2026 Defeats</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                ${DATA.biggestLosses2026.map(l => `
+                  <div class="flex items-center gap-2.5 bg-black/30 rounded-xl p-2">
+                    <span class="font-display font-black text-lg text-rose-400">${l.score}</span>
+                    <div class="leading-tight">
+                      <p class="font-bold text-white text-[11px]">vs ${l.opp}</p>
+                      <p class="text-[10px] text-white/65">${l.event} (${l.ownRace})</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between text-[11px]">
+              <span class="font-bold text-amber-300">⭐ All-Time NAF Record Win:</span>
+              <span class="font-extrabold text-white">6–0 vs RightStuffReilly (Eucalyptus Bowl 2012)</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide3() {
+      return `
+        <div class="flex flex-col justify-between h-full gap-3">
+          <!-- Headline -->
+          <div class="animate-pop-1">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 font-display font-extrabold text-[11px] uppercase tracking-widest mb-1.5">
+              Slide 04 • NAF HQ Honors
+            </span>
+            <h1 class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-[1.05] text-white">
+              The Trophy<br/><span class="text-amber-300">Cabinet</span>
+            </h1>
+          </div>
+
+          <!-- 2026 Tournament Hardware Grid -->
+          <div class="animate-pop-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${DATA.trophies2026.map(t => `
+              <div class="rounded-3xl bg-black/40 border border-white/15 p-3.5 backdrop-blur-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r ${t.accent}">
+                      ${t.title}
+                    </span>
+                    <span class="text-xl">${t.icon}</span>
+                  </div>
+                  <h3 class="font-display font-black text-lg text-white leading-tight">${t.event}</h3>
+                  <p class="text-xs font-bold text-amber-300 mt-0.5">${t.race} • ${t.record}</p>
+                </div>
+                <p class="mt-2 pt-2 border-t border-white/10 text-[11px] font-semibold text-white/80">
+                  ${t.extra}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- All-Time NAF Career Trophies -->
+          <div class="animate-pop-3 rounded-3xl bg-black/45 border border-amber-400/25 p-4 backdrop-blur-md">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">All-Time NAF Career Silverware</span>
+              <span class="text-[11px] font-bold text-white/60">NAF #9259</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${DATA.careerTrophies.map(ct => `
+                <div class="flex items-center gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2">
+                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${ct.badge === 'Winner' ? 'bg-amber-400 text-black' : 'bg-white/20 text-white'}">
+                    ${ct.badge}
+                  </span>
+                  <span class="text-xs font-bold text-white leading-tight">${ct.detail}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide4() {
+      const is2026 = rosterMode === "2026";
+      const list = is2026 ? DATA.races2026 : DATA.racesCareer;
+
+      return `
+        <div class="flex flex-col justify-between h-full gap-3">
+          <!-- Headline + Interactive 2026 vs Career Toggle -->
+          <div class="animate-pop-1 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-300 font-display font-extrabold text-[11px] uppercase tracking-widest mb-1.5">
+                Slide 05 • Faction Breakdown
+              </span>
+              <h1 class="font-display font-black text-3xl sm:text-4xl tracking-tight leading-[1.05] text-white">
+                Roster <span class="text-cyan-300">Mastery</span>
+              </h1>
+            </div>
+
+            <!-- Interactive Mode Toggle Pill -->
+            <div class="inline-flex p-1 rounded-full bg-black/50 border border-white/15 self-start sm:self-end">
+              <button onclick="setRosterMode('2026')" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition ${is2026 ? 'bg-cyan-400 text-black shadow' : 'text-white/75 hover:text-white'}">
+                2026 (7 Races)
+              </button>
+              <button onclick="setRosterMode('career')" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition ${!is2026 ? 'bg-cyan-400 text-black shadow' : 'text-white/75 hover:text-white'}">
+                Career (22 Races)
+              </button>
+            </div>
+          </div>
+
+          <!-- Legend Bar -->
+          <div class="animate-pop-2 flex items-center justify-between text-[11px] font-bold text-white/75 px-1">
+            <span>${is2026 ? '43 Games Across 7 Factions' : '246 Regular Games Across 22 Factions'}</span>
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-[#1DB954] inline-block"></i>W</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></i>D</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></i>L</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Faction Cards List -->
+          <div class="animate-pop-3 flex-1 overflow-y-auto custom-scroll pr-1 space-y-2 max-h-[370px] sm:max-h-[410px]">
+            ${list.map((r, idx) => `
+              <div class="rounded-2xl bg-black/40 border border-white/12 p-3 backdrop-blur-md">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-white/10 text-[10px] font-black flex items-center justify-center text-cyan-300">
+                      ${idx + 1}
+                    </span>
+                    <span class="font-display font-black text-sm sm:text-base text-white">${r.race}</span>
+                    <span class="text-[11px] font-bold text-white/60">${r.games}g</span>
+                  </div>
+
+                  <div class="flex items-center gap-2 text-right">
+                    <span class="text-xs font-extrabold text-white">${r.w}W/${r.d}D/${r.l}L</span>
+                    <span class="text-[11px] font-black px-2 py-0.5 rounded-md ${is2026 ? (r.cr.startsWith('+') ? 'bg-[#1DB954]/20 text-[#1ED760]' : 'bg-rose-500/20 text-rose-300') : 'bg-cyan-400/20 text-cyan-300'}">
+                      ${is2026 ? r.cr + ' CR' : r.cr + ' CR'}
+                    </span>
+                  </div>
+                </div>
+
+                ${buildWdlBar(r.w, r.d, r.l, "h-2")}
+
+                ${is2026 ? `
+                  <div class="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-white/75">
+                    <span>Ratio: <strong class="text-white">${r.ratio}</strong> • TDs: <strong class="text-white">${r.tds}</strong></span>
+                    <span class="text-cyan-200/90 truncate max-w-full">${r.events}</span>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // NAVIGATION & PLAYBACK CONTROLLER
+    // =========================================================================
+    function renderCurrentSlide() {
+      const container = document.getElementById("story-container");
+      const viewport = document.getElementById("slide-viewport");
+      const indicator = document.getElementById("slide-indicator-text");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtnLabel = document.getElementById("next-btn-label");
+      const nextBtnIcon = document.getElementById("next-btn-icon");
+
+      // Swap slide gradient background
+      SLIDE_META.forEach((m, i) => {
+        container.classList.toggle(m.bgClass, i === currentSlide);
+      });
+
+      // Render slide HTML
+      if (currentSlide === 0) viewport.innerHTML = renderSlide0();
+      if (currentSlide === 1) viewport.innerHTML = renderSlide1();
+      if (currentSlide === 2) viewport.innerHTML = renderSlide2();
+      if (currentSlide === 3) viewport.innerHTML = renderSlide3();
+      if (currentSlide === 4) viewport.innerHTML = renderSlide4();
+
+      viewport.scrollTop = 0;
+
+      // Update footer text & button states
+      indicator.textContent = `${currentSlide + 1} / 5 • ${SLIDE_META[currentSlide].title}`;
+      prevBtn.disabled = currentSlide === 0;
+
+      if (currentSlide === SLIDE_META.length - 1) {
+        nextBtnLabel.textContent = "Replay";
+        nextBtnIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`;
+      } else {
+        nextBtnLabel.textContent = "Next";
+        nextBtnIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />`;
+      }
+
+      updateProgressBarsUI(0);
+    }
+
+    function updateProgressBarsUI(currentPct) {
+      for (let i = 0; i < SLIDE_META.length; i++) {
+        const bar = document.getElementById(`prog-${i}`);
+        if (!bar) continue;
+        if (i < currentSlide) {
+          bar.style.width = "100%";
+        } else if (i === currentSlide) {
+          bar.style.width = `${Math.min(100, Math.max(0, currentPct))}%`;
+        } else {
+          bar.style.width = "0%";
+        }
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= SLIDE_META.length) index = SLIDE_META.length - 1;
+      currentSlide = index;
+      slideElapsed = 0;
+      lastTimestamp = performance.now();
+      renderCurrentSlide();
+    }
+
+    function nextSlide() {
+      if (currentSlide < SLIDE_META.length - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        // Stop auto-advance cleanly at end of final slide
+        isPlaying = false;
+        syncPlayPauseIcons();
+        updateProgressBarsUI(100);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      } else {
+        slideElapsed = 0;
+        updateProgressBarsUI(0);
+      }
+    }
+
+    function handleNextOrReplay() {
+      if (currentSlide === SLIDE_META.length - 1) {
+        isPlaying = true;
+        syncPlayPauseIcons();
+        goToSlide(0);
+      } else {
+        nextSlide();
+      }
+    }
+
+    function setRosterMode(mode) {
+      rosterMode = mode;
+      if (currentSlide === 4) {
+        const viewport = document.getElementById("slide-viewport");
+        viewport.innerHTML = renderSlide4();
+      }
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        if (currentSlide === SLIDE_META.length - 1 && slideElapsed >= SLIDE_META[currentSlide].duration) {
+          goToSlide(0);
+        }
+        lastTimestamp = performance.now();
+      }
+      syncPlayPauseIcons();
+    }
+
+    function syncPlayPauseIcons() {
+      document.getElementById("icon-pause").classList.toggle("hidden", !isPlaying);
+      document.getElementById("icon-play").classList.toggle("hidden", isPlaying);
+    }
+
+    // Animation loop for smooth story timer
+    function tick(timestamp) {
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      const modalOpen = !document.getElementById("summary-modal").classList.contains("hidden");
+
+      if (isPlaying && !modalOpen) {
+        slideElapsed += delta;
+        const duration = SLIDE_META[currentSlide].duration;
+        const pct = (slideElapsed / duration) * 100;
+        updateProgressBarsUI(pct);
+
+        if (slideElapsed >= duration) {
+          nextSlide();
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // SUMMARY CARD MODAL & CLIPBOARD SHARE
+    // =========================================================================
+    function toggleSummaryModal() {
+      const modal = document.getElementById("summary-modal");
+      modal.classList.toggle("hidden");
+    }
+
+    function copySummaryText() {
+      const shareText = [
+        "🏈 gumbi (NAF #9259) — 2026 Blood Bowl 2025 CR Wrapped 🇦🇺",
+        "📊 2026 Record: 23W / 13D / 7L across 43 games & 10 tournaments (68.60% Win Ratio, +57.54 CR)",
+        "🔥 Best Streak: 12-match unbeaten run (May–Sep 2026) | Active: 5-match win streak",
+        "⚡ Touchdowns: 53 Scored vs 31 Conceded (+22 Diff) • Biggest Win: 4–1 vs Splatteo",
+        "🏆 Hardware: Backbreaker 2026 Winner (Khorne 4-0-0), Borak Bowl VI Runner Up & Stunty Cup (Gnome), Infinity Bowl III Runner Up (High Elf), Londinium Bowl Most Casualties (Ogre)",
+        "🌍 All-Time NAF Career: 246 Games (103W/68D/75L) • 22 Races • 1495.9 Global Glicko"
+      ].join("\n");
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        const fb = document.getElementById("copy-feedback");
+        fb.classList.remove("opacity-0");
+        setTimeout(() => fb.classList.add("opacity-0"), 3000);
+      } catch (err) {
+        console.error("Clipboard copy failed", err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Keyboard shortcuts: Left/Right arrows & Spacebar
+    document.addEventListener("keydown", (e) => {
+      const modalOpen = !document.getElementById("summary-modal").classList.contains("hidden");
+      if (e.key === "Escape" && modalOpen) {
+        toggleSummaryModal();
+        return;
+      }
+      if (modalOpen) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        togglePlayPause();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCurrentSlide();
+      rafId = requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
